@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Telefonía · Especialistas</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head><body>
+<style>
+/* VOICE: tablero de piso de tienda, directo y legible al paso
+   IDEA: la pizarra de avance que el jefe de tienda mira cada hora
+   PICTURE: barras por hora (tráfico vs venta) como pieza central
+   COLOUR/TYPE: azul Samsung #1428a0 dominante, celeste de apoyo, ámbar para alertas; Inter
+   LAYOUT: una columna en celular, dos desde 900px */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#f4f5f7;--card:#fff;--ink:#1d2330;--mut:#667085;--line:#eceef3;--blue:#0b6e4f;--sky:#3ea6ff;--amb:#f0a020;--ok:#18a058}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Inter,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.top{position:sticky;top:0;z-index:3}
+.hd{background:var(--blue);color:#fff;padding:14px 16px 12px}
+.hd h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em}
+.hd .st{font-size:12.5px;opacity:.88;margin-top:3px}
+.hd .row{display:flex;gap:8px;align-items:center}.sp{flex:1}
+.hd select{flex:none;font:inherit;font-size:13px;font-weight:700;border:0;border-radius:9px;padding:8px 6px;background:rgba(255,255,255,.16);color:#fff;min-height:36px;max-width:150px}.hd select option{color:#000}
+.hd button{flex:none;font:inherit;font-size:13px;font-weight:700;border:0;border-radius:9px;padding:8px 11px;background:rgba(255,255,255,.16);color:#fff;min-height:36px;white-space:nowrap}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--line);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:inherit;font-size:14px;font-weight:600;border:0;border-radius:20px;padding:8px 14px;background:var(--bg);color:var(--ink);white-space:nowrap;min-height:38px}
+.tabs button.on{background:var(--blue);color:#fff}
+.wrap{max-width:1100px;margin:0 auto;padding:12px 12px 40px}
+.lgn{max-width:340px;margin:40px auto;background:var(--card);border-radius:14px;padding:18px;box-shadow:0 1px 2px rgba(0,0,0,.05)}.lgn input{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;margin:10px 0}.lgn button{width:100%;font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px;background:var(--blue);color:#fff;min-height:44px}
+.warn{background:#fff6e3;border:1px solid #f3d39a;color:#7a5300;border-radius:12px;padding:9px 12px;font-size:13px;margin-bottom:10px}
+</style>
+<style>
+.kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+@media(min-width:700px){.kp{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.k{background:var(--card);border-radius:14px;padding:11px 13px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.k .l{font-size:12px;color:var(--mut)}.k .v{font-size:clamp(20px,6vw,26px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.k .s{font-size:12px;color:var(--mut)}
+.card{background:var(--card);border-radius:14px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.05);margin-bottom:12px}
+h2{font-size:15px;margin:16px 2px 8px;color:var(--mut);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-size:11.5px;color:var(--mut);font-weight:600}
+tr.tot td{font-weight:800;border-bottom:0}
+tr.pend td{color:var(--mut)}
+.mut{color:var(--mut);font-size:12px}
+.bar{height:10px;border-radius:5px;background:var(--line);display:flex;overflow:hidden;min-width:60px}
+.bar i{display:block;height:100%}
+.lg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-bottom:6px}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.as,tr[data-d]{cursor:pointer}.as .row{display:flex;gap:8px;align-items:baseline}
+.rk{display:inline-block;width:22px;color:var(--mut);font-weight:700}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.pills button{font:inherit;font-size:13px;border:0;border-radius:16px;padding:6px 12px;background:var(--card);color:var(--ink);min-height:34px}.pills button.on{background:var(--blue);color:#fff}
+.scroll{overflow-x:auto}
+.foot{font-size:12px;color:var(--mut);margin-top:18px;line-height:1.5}
+@media(min-width:900px){.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two .card{margin-bottom:0}}
+</style>
+<style>.hb{display:flex;align-items:flex-end;gap:4px;height:150px;padding-top:18px}.hb div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:10.5px;color:var(--mut)}
+.hb i{display:block;flex:none;width:100%;background:var(--blue);border-radius:4px 4px 0 0;min-height:1px}.hb b{font-size:10px;color:var(--ink);font-weight:700}
+.ok{color:var(--ok)}.bad{color:#c0392b}
+.mt{border-collapse:separate;border-spacing:0;font-size:12.5px}.mt th,.mt td{padding:6px 7px}.mt td:first-child,.mt th:first-child{position:sticky;left:0;background:var(--card);z-index:1;min-width:150px;max-width:190px;white-space:normal;box-shadow:1px 0 0 var(--line)}
+.mt td.nm{overflow-wrap:anywhere;word-break:break-word}.mt td.z{color:#c8ccd4}.mt tr.tot td{background:#f7f8fa}.mt .nm{font-size:12px;line-height:1.25}
+.fijo{max-height:calc(100vh - 185px);max-height:calc(100dvh - 185px);overflow:auto;padding-top:0}
+.fijo .mt th{position:sticky;top:0;background:var(--card);z-index:2;height:34px}.fijo .mt th:first-child{z-index:4}
+.fijo .mt tr.gt td{position:sticky;top:34px;z-index:2;background:#e3f1ec;font-weight:800}.fijo .mt tr.gt td:first-child{z-index:3;background:#e3f1ec}
+table.hs td:first-child,table.hs th:first-child{min-width:62px!important}.mt tr.mk{cursor:pointer}.mt tr.mk td:first-child{background:#f7f8fa}
+.lgn label{display:block;font-size:13px;color:var(--mut);margin-top:6px}</style>
+<div class="top"><header class="hd"><div class="row"><div><h1>Telefonía · Especialistas</h1><div class="st" id="st">Cargando…</div></div><span class="sp"></span><select id="dia" aria-label="Día"><option value="">Hoy</option></select>
+<button id="ref" aria-label="Actualizar">↻</button><button id="out" aria-label="Salir" hidden>Salir</button></div></header>
+<nav class="tabs" id="tabs"></nav></div>
+<main class="wrap" id="main"><p class="mut">Cargando datos…</p></main>
+<script>
+{
+const CIFRADO = true;  // el robot lo cambia a true al publicar en GitHub
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+let D = null, KEY = null, BASE = 'd/', tab = 'res', sel = '', igv = false, RIT = null, HIS = null, MAR = null, QB = null, OBS = null, qa = 'todo', cerr = {}, dia = '', cel = 'u', sf = 'todo';
+try { tab = localStorage.getItem('tel_tab') || 'res'; } catch (e) {}
+// Al recargar se vuelve a lo que se estaba viendo (tienda, día, filtros y posición). Dura mientras la pestaña siga abierta.
+let pos0 = null, diaD = '', nc = 0, ult = 0;
+try { const g = JSON.parse(sessionStorage.getItem('tel_vista') || '{}'); sel = g.sel || ''; qa = g.qa || 'todo'; cerr = g.cerr || {}; dia = g.dia || ''; cel = g.cel || 'u'; sf = g.sf || 'todo'; pos0 = g.pos || null; } catch (e) {}
+const pos = () => [window.scrollY, [...document.querySelectorAll('.scroll')].map(e => [e.scrollLeft, e.scrollTop])];
+const poner = p => { if (!p) return; document.querySelectorAll('.scroll').forEach((e, i) => { if (p[1][i]) [e.scrollLeft, e.scrollTop] = p[1][i]; }); window.scrollTo(0, p[0]); };
+const recordar = () => { if (D) try { sessionStorage.setItem('tel_vista', JSON.stringify({sel, qa, cerr, dia: diaD, cel, sf, pos: pos()})); } catch (e) {} };
+const v = x => x;   // todo sin IGV (las cuotas también son sin IGV)
+const fm = x => 'S/ ' + Math.round(x).toLocaleString('es-PE');
+const pc = x => isFinite(x) ? Math.round(x * 100) + '%' : '–';
+const fser = n => new Date(Date.UTC(1899, 11, 30) + n * 864e5);
+function preparar(d) {
+  const V = d.venta, T = d.tiendas, f = fser(V.fecha), dm = new Date(Date.UTC(f.getUTCFullYear(), f.getUTCMonth() + 1, 0)).getUTCDate();
+  if (d.hist) HIS = d.hist; if (d.marcas) MAR = d.marcas; if (d.quiebres) QB = d.quiebres; if (d.obs) OBS = d.obs;
+  if (d.ritmo) RIT = d.ritmo;                    // los días guardados del mes usan el ritmo del último data.json
+  const [hh, mi] = String(V.ventasHasta || '0:0').split(':').map(x => parseInt(x, 10) || 0), dn = f.getUTCDate(), R = RIT || {}, ho = R.hora;
+  const frac = dia || V.diaRep ? 1 : ho ? (a => a + ((ho[hh] ?? a) - a) * mi / 60)(ho[hh - 1] || 0) : Math.min(Math.max((hh - 10) / 12, 0), 1);
+  const w = R.mes === f.toISOString().slice(0, 7) && R.dias.length === dm ? R.dias : Array(dm).fill(1), sw = a => a.reduce((x, y) => x + y, 0);
+  const ideal = (sw(w.slice(0, dn - 1)) + frac * w[dn - 1]) / sw(w), rest = dm - (dn - 1 + frac);   // rest: días de calendario que quedan
+  const t = {}; T.forEach(x => t[x.cod] = Object.assign({}, x, {hoy: 0, uh: 0, mes: 0, um: 0, hor: {}, sim: [0, 0, 0, 0], rec: [0, 0, 0, 0]}));
+  V.hora.forEach(([c, h, l, m, u]) => { const x = t[c]; if (!x) return;
+    if (l === 'DESBLOQUEADOS') { x.hoy += m; x.uh += u; x.hor[h] = (x.hor[h] || [0, 0]); x.hor[h][0] += m; x.hor[h][1] += u; }
+    if (l === 'SIMCARD') { x.sim[0] += u; x.sim[1] += m; } if (l === 'RECARGAS') { x.rec[0] += u; x.rec[1] += m; } });
+  if (V.diaRep) Object.values(t).forEach(x => { const r = V.diaRep[x.cod] || [0, 0]; x.hoy = r[0]; x.uh = r[1]; });   // día cerrado: total del reporte
+  V.mes.forEach(([fe, c, l, m, u]) => { const x = t[c]; if (!x) return;
+    if (l === 'DESBLOQUEADOS') { x.mes += m; x.um += u; } if (l === 'SIMCARD') { x.sim[2] += u; x.sim[3] += m; } if (l === 'RECARGAS') { x.rec[2] += u; x.rec[3] += m; } });
+  const hoy = f.toISOString().slice(0, 10) === new Date(Date.now() - 5 * 36e5).toISOString().slice(0, 10);   // hora de Lima
+  return {hoy, dd: String(dn).padStart(2, '0') + '/' + String(f.getUTCMonth() + 1).padStart(2, '0'), V, H: d.habla, HV: d.hablaVivo, L: T.map(x => t[x.cod]), dm, rest, ideal, f, US: !!d.usuario, M: V.mod, S: stockVivo(d.stock, V.mod)};
+}
+// Stock al momento: el del último cierre menos lo vendido después (cambios y devoluciones suman). Fila: + [vendido después del cierre]
+function stockVivo(S, mod) {
+  const m = /(\d{2})\/(\d{2})\/(\d{4})/.exec((S || {}).titulo || ''); if (!S || !S.f || !m) return S;
+  const cie = (Date.UTC(+m[3], m[2] - 1, +m[1]) - Date.UTC(1899, 11, 30)) / 864e5, q = {};
+  (mod || []).forEach(r => { if (r[0] > cie) q[r[1] + '|' + r[2]] = (q[r[1] + '|' + r[2]] || 0) + r[5]; });
+  return Object.assign({}, S, {cierre: m[1] + '/' + m[2], f: S.f.map(r => { const v = q[r[0] + '|' + r[3]] || 0, n = r.slice(0, 11); n[6] = v ? Math.max((+r[6] || 0) - v, 0) : r[6]; n[11] = v; return n; })});
+}
+function pintar() {
+  if (!D) return;
+  $('st').textContent = `${dia ? 'Cierre' : 'Ventas hasta ' + D.V.ventasHasta} · ${D.f.getUTCDate()}/${D.f.getUTCMonth() + 1} · avance ideal ${pc(D.ideal)} · montos sin IGV`;
+  if (D.US && D.L.length === 1) sel = D.L[0].cod; else if (!D.L.some(t => t.cod === sel)) sel = '';
+  if (tab === 'quie' && (D.US || !QB)) tab = 'res';
+  document.querySelector('.hd h1').textContent = D.US && D.L.length === 1 ? D.L[0].tienda : 'Telefonía · Especialistas';
+  $('out').hidden = !CIFRADO;
+  $('tabs').innerHTML = [['res', 'Resumen'], ['hora', 'Por hora'], ['mes', 'Avance del mes'], ['hist', 'Histórico'], ['stock', 'Stock'], ['obs', 'Obsoletos'], ['habla', 'Habla+']].concat(QB && !D.US ? [['quie', 'Quiebres']] : []).map(([k, n]) => `<button data-t="${k}" class="${tab === k ? 'on' : ''}">${n}</button>`).join('');
+  $('main').innerHTML = (D.hoy || dia ? '' : `<div class="warn">Qlik todavía no trae la venta de hoy. Se muestra el ${D.dd}.</div>`) + (tab === 'hora' ? horas() : tab === 'habla' ? habla() : tab === 'mes' ? avance() : tab === 'hist' ? historico() : tab === 'quie' && QB && !D.US ? quiebres() : tab === 'stock' ? stock() : tab === 'obs' ? obsoletos() : resumen());
+}
+function resumen() {
+  const L = D.L, s = k => L.reduce((a, x) => a + x[k], 0), cu = L.reduce((a, x) => a + (x.cuota || 0), 0);
+  const proy = x => D.ideal >= .005 ? x.mes / D.ideal : NaN;   // sin IGV (cuotas sin IGV)
+  let h = `<div class="kp"><div class="k"><div class="l">Desbloqueados ${D.hoy ? 'hoy' : D.dd}</div><div class="v">${fm(v(s('hoy')))}</div><div class="s">${s('uh')} und</div></div>
+  <div class="k"><div class="l">Mes</div><div class="v">${fm(v(s('mes')))}</div><div class="s">${s('um')} und · ${pc(s('mes') / cu)} de cuota</div></div>
+  <div class="k"><div class="l">Proyección cierre</div><div class="v">${D.ideal >= .005 ? fm(v(L.reduce((a, x) => a + proy(x), 0))) : '–'}</div><div class="s">cuota ${fm(v(cu))}</div></div></div>`;
+  h += `<div class="card scroll"><table><tr><th>Tienda</th><th>${D.hoy ? 'Hoy' : D.dd}</th><th>Und</th><th>Cuota</th><th>Avance mes</th><th>% cuota</th><th>Proy.</th></tr>` + L.map(x => {
+    const p = x.cuota ? x.mes / x.cuota : NaN, cls = !isFinite(p) ? '' : p >= D.ideal ? 'ok' : 'bad';
+    return `<tr data-s="${esc(x.cod)}"><td><b>${esc(x.tienda)}</b><div class="mut">${esc(x.esp)}</div></td><td>${fm(v(x.hoy))}</td><td>${x.uh}</td><td>${x.cuota ? fm(v(x.cuota)) : '–'}</td><td>${fm(v(x.mes))}</td><td class="${cls}">${pc(p)}</td><td>${x.cuota ? pc(proy(x) / x.cuota) : '–'}</td></tr>`; }).join('');
+  h += `<tr class="tot"><td>Total</td><td>${fm(v(s('hoy')))}</td><td>${s('uh')}</td><td>${fm(v(cu))}</td><td>${fm(v(s('mes')))}</td><td>${pc(s('mes') / cu)}</td><td></td></tr></table></div>`;
+  return h + `<p class="foot">Desbloqueados, Retail + Kiosko, toda la venta de la tienda (no solo la del especialista). % cuota en verde si va igual o mejor que el avance ideal (${pc(D.ideal)}), que sigue el ritmo histórico de venta por día y hora.${D.V.undCalc && !D.V.diaRep ? ' Unidades de hoy: calculadas con el monto de cada boleta; se confirman con el reporte de mañana.' : ''}${D.US ? '' : ' Toca una tienda para ver su venta por hora.'}</p>`;
+}
+function horas() {
+  const L = sel ? D.L.filter(x => x.cod === sel) : D.L, H = {};
+  L.forEach(x => Object.entries(x.hor).forEach(([h, a]) => { H[h] = H[h] || [0, 0]; H[h][0] += a[0]; H[h][1] += a[1]; }));
+  const hs = []; for (let i = 9; i <= 22; i++) hs.push(String(i).padStart(2, '0'));
+  const mx = Math.max(1, ...hs.map(h => (H[h] || [0])[0]));
+  let p = D.US ? '' : `<div class="pills"><button data-s="" class="${sel ? '' : 'on'}">Todas</button>` + D.L.map(x => `<button data-s="${esc(x.cod)}" class="${sel === x.cod ? 'on' : ''}">${esc(x.tienda.split(' - ')[0])}</button>`).join('') + '</div>';
+  p += '<div class="card"><div class="hb">' + hs.map(h => { const a = H[h] || [0, 0]; return `<div><b>${a[1] || ''}</b><i style="height:calc((100% - 34px) * ${Math.max(a[0], 0) / mx})"></i>${h}</div>`; }).join('') + '</div><div class="mut">Barras: venta por hora · número: unidades</div></div>';
+  p += '<div class="card"><table><tr><th>Hora</th><th>Venta</th><th>Und</th></tr>' + hs.filter(h => H[h]).map(h => `<tr><td>${h}:00</td><td>${fm(v(H[h][0]))}</td><td>${H[h][1]}</td></tr>`).join('') + '</table></div>';
+  return p;
+}
+function habla() {
+  const H = D.HV, R = D.H;
+  if (!H && !R) return '<div class="warn">Aún no hay datos de Habla+.</div>';
+  const g = (x, k, i) => (((H || {}).t || {})[x.cod] || {})[k]?.[i] || 0, u = (x, k, i) => (((R || {}).t || {})[x.cod] || {})[k]?.[i] || 0;
+  const tot = f => D.L.reduce((a, x) => a + f(x), 0);
+  let h = H ? `<div class="mut" style="margin:0 2px 8px">Venta del ${esc(H.fecha)} al corte ${esc(H.hora)} (Qlik Venta Horaria – Web, se actualiza cada 1–2 h).</div>` +
+    '<div class="card scroll"><table><tr><th>Tienda</th><th>SIM día</th><th>Recargas día</th><th>SIM mes</th><th>Recargas mes</th></tr>' +
+    D.L.map(x => `<tr><td><b>${esc(x.tienda)}</b><div class="mut">${esc(x.esp)}</div></td><td>${fm(v(g(x, 'sim', 0)))}</td><td>${fm(v(g(x, 'rec', 0)))}</td><td>${fm(v(g(x, 'sim', 1)))}</td><td>${fm(v(g(x, 'rec', 1)))}</td></tr>`).join('') +
+    (D.US ? '</table></div>' : (() => {
+      const e = [0, 1].map(i => ['sim', 'rec'].map(k => tot(x => g(x, k, i))));          // especialistas [[simD, recD], [simM, recM]]
+      const r = H.resto || {sim: [0, 0], rec: [0, 0]}, ro = [[r.sim[0], r.rec[0]], [r.sim[1], r.rec[1]]];
+      const fila = (n, a, cls, nota) => `<tr class="${cls}"><td>${n}${nota ? `<div class="mut">${nota}</div>` : ''}</td><td>${fm(v(a[0][0]))}</td><td>${fm(v(a[0][1]))}</td><td>${fm(v(a[1][0]))}</td><td>${fm(v(a[1][1]))}</td></tr>`;
+      const tg = [0, 1].map(i => [0, 1].map(j => e[i][j] + ro[i][j])), mesE = e[1][0] + e[1][1], mesT = tg[1][0] + tg[1][1];
+      return fila('<b>Tiendas con especialista</b>', e, 'tot', pc(mesE / mesT) + ' del mes') + fila('Resto de tiendas', ro, '', pc(1 - mesE / mesT) + ' del mes') +
+        fila('<b>Total Conecta</b>', tg, 'tot', '') + '</table></div>';
+    })()) : '';
+  if (R) h += `<h2>SIM en unidades (cierre ${R.corte.slice(8)}/${R.corte.slice(5, 7)}, reporte diario)</h2><div class="card scroll"><table><tr><th>Tienda</th><th>SIM día</th><th>SIM mes</th></tr>` +
+    D.L.map(x => `<tr><td>${esc(x.tienda)}</td><td>${u(x, 'sim', 0)}</td><td>${u(x, 'sim', 1)}</td></tr>`).join('') + '</table></div>';
+  return h;
+}
+function avance() {
+  if (!D.M) return '<div class="warn">El detalle por modelo aparece desde la próxima actualización.</div>';
+  const una = D.L.find(t => t.cod === sel), CS = new Set(una ? [una.cod] : D.L.map(t => t.cod)), sm = k => D.L.reduce((a, t) => a + (t[k] || 0), 0);
+  const x = una || {tienda: 'Todas las tiendas', mes: sm('mes'), um: sm('um'), cuota: sm('cuota')};
+  const f0 = D.V.inicioMes, nd = D.V.fecha - f0 + 1, dd = [...Array(nd).keys()];
+  const P = {};   // cod -> {n, d: [[m,u]...], m, u}
+  D.M.filter(r => CS.has(r[1])).forEach(([fe, c, ca, na, m, u]) => { const k = ca || na, o = P[k] || (P[k] = {n: na, d: dd.map(() => [0, 0]), m: 0, u: 0}); const i = fe - f0; if (o.d[i]) { o.d[i][0] += m; o.d[i][1] += u; } o.m += m; o.u += u; });
+  const SK = {}; ((D.S || {}).f || []).forEach(r => { if (CS.has(r[0]) && !r[5]) SK[r[3]] = (SK[r[3]] || 0) + (+r[6] || 0); });
+  const MK = Object.assign({}, ...[...CS].map(k => (MAR || {})[k])); ((D.S || {}).f || []).forEach(r => { if (CS.has(r[0]) && r[1] && !MK[r[3]]) MK[r[3]] = String(r[1]).toUpperCase(); });
+  Object.entries(P).forEach(([k, o]) => { o.st = SK[k]; o.mk = MK[k] || 'OTRAS'; });
+  const F = Object.values(P).filter(o => o.m || o.u).sort((a, b) => b.m - a.m), tot = dd.map(i => F.reduce((a, o) => [a[0] + o.d[i][0], a[1] + o.d[i][1]], [0, 0]));
+  const cu = x.cuota || 0, falta = Math.max(cu - x.mes, 0), rest = Math.max(D.rest, 0), p = cu ? x.mes / cu : NaN;
+  let h = D.US && D.L.length === 1 ? '' : `<div class="pills"><button data-m="" class="${una ? '' : 'on'}">Todas</button>` + D.L.map(t => `<button data-m="${esc(t.cod)}" class="${sel === t.cod ? 'on' : ''}">${esc(t.tienda.split(' - ')[0])}</button>`).join('') + '</div>';
+  h += `<div class="kp"><div class="k"><div class="l">${esc(x.tienda)} · mes</div><div class="v">${fm(v(x.mes))}</div><div class="s">${x.um} und · ${F.length} modelos</div></div>
+  <div class="k"><div class="l">Avance de cuota</div><div class="v ${!isFinite(p) ? '' : p >= D.ideal ? 'ok' : 'bad'}">${pc(p)}</div><div class="s">ideal ${pc(D.ideal)} · cuota ${cu ? fm(v(cu)) : '–'}</div></div>
+  <div class="k"><div class="l">Te falta</div><div class="v">${cu ? fm(v(falta)) : '–'}</div><div class="s">${cu && rest > 0 ? fm(v(falta / rest)) + ' por día' : ''}</div></div></div>`;
+  if (!F.length) return h + '<div class="card mut">Sin venta de desbloqueados en el mes.</div>';
+  const c = (a, z) => cel === 'u' ? (a[1] || '') : (a[0] ? Math.round(v(a[0]) / 100) / 10 + 'k' : ''), dia_ = i => fser(f0 + i).getUTCDate();
+  h += `<div class="pills"><button data-c="u" class="${cel === 'u' ? 'on' : ''}">Unidades por día</button><button data-c="m" class="${cel === 'm' ? 'on' : ''}">Soles por día</button></div>`;
+  const G = {}; F.forEach(o => (G[o.mk] = G[o.mk] || []).push(o));   // F ya viene ordenado por venta
+  const marcas = Object.keys(G).sort((a, b) => G[b].reduce((s, o) => s + o.m, 0) - G[a].reduce((s, o) => s + o.m, 0));
+  h += '<div class="card scroll fijo"><table class="mt"><tr><th>Marca y modelo</th><th>Und</th><th>Venta</th><th>Stock</th>' + dd.map(i => `<th>${dia_(i)}</th>`).join('') + '</tr>' +
+    `<tr class="gt"><td>Total</td><td>${F.reduce((a, o) => a + o.u, 0)}</td><td>${fm(v(F.reduce((a, o) => a + o.m, 0)))}</td><td>${F.reduce((a, o) => a + (o.st || 0), 0)}</td>` + tot.map(a => `<td>${c(a) || '·'}</td>`).join('') + '</tr>' +
+    marcas.map(k => { const g = G[k], ab = !cerr[k]; return `<tr class="tot mk" data-k="${esc(k)}"><td>${ab ? '▾' : '▸'} ${esc(k)} <span class="mut">(${g.length})</span></td><td>${g.reduce((a, o) => a + o.u, 0)}</td><td>${fm(v(g.reduce((a, o) => a + o.m, 0)))}</td><td>${g.reduce((a, o) => a + (o.st || 0), 0)}</td>` +
+      dd.map(i => `<td>${c(g.reduce((a, o) => [a[0] + o.d[i][0], a[1] + o.d[i][1]], [0, 0])) || '·'}</td>`).join('') + '</tr>' + (ab ? g : []).map(o => `<tr><td class="nm">${esc(o.n)}</td><td><b>${o.u}</b></td><td>${fm(v(o.m))}</td><td class="${o.st ? '' : 'bad'}">${o.st ?? 0}</td>` + o.d.map(a => `<td class="${a[0] || a[1] ? '' : 'z'}">${c(a) || '·'}</td>`).join('') + '</tr>').join(''); }).join('') + '</table></div>';
+  const ci = D.V.cierre ? fser(D.V.cierre).getUTCDate() : 0;
+  return h + `<p class="foot">Desbloqueados ${una ? 'de la tienda' : 'de todas las tiendas con especialista'} (Retail + Kiosko), del 1 al ${dia_(nd - 1)}. ${ci ? `Del 1 al ${ci}: reporte diario de cierre; ${ci + 1 <= dia_(nd - 1) ? `del ${ci + 1} en adelante: ` : ''}hoy en vivo (Qlik horario).` : ''} Stock = stock en tienda al último cierre (sin exhibición); en rojo, modelo que vende y está en 0. Toca una marca para cerrarla o abrirla. Desliza la tabla a la derecha para ver todos los días.</p>`;
+}
+function historico() {
+  if (!HIS || !HIS.t) return '<div class="warn">El histórico aparece desde la próxima actualización.</div>';
+  const L = (sel ? D.L.filter(x => x.cod === sel) : D.L).map(x => HIS.t[x.cod]).filter(Boolean), N = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'set', 'oct', 'nov', 'dic'];
+  const M = {}, CU = {}, C = {act: [0, 0], ant: [0, 0], anio: [0, 0]};
+  L.forEach(t => { Object.entries(t.m).forEach(([k, a]) => { const o = M[k] || (M[k] = [0, 0, 0, 0, 0]); a.forEach((x, i) => o[i] += x); o[4]++; });
+    Object.entries(Object.assign({}, t.cu_adm, t.cu)).forEach(([k, x]) => CU[k] = (CU[k] || 0) + x); Object.keys(C).forEach(k => { C[k][0] += t.cmp[k][0]; C[k][1] += t.cmp[k][1]; }); });
+  const ms = Object.keys(M).sort().reverse(), act = HIS.corte.slice(0, 7), dc = +HIS.corte.slice(8), nm = k => N[+k.slice(5) - 1] + ' ' + k.slice(2, 4);
+  const mas = (k, n) => new Date(Date.UTC(+k.slice(0, 4), +k.slice(5) - 1 + n, 1)).toISOString().slice(0, 7), parcial = k => k === act && !HIS.fin;
+  const dif = (a, b) => b > 0 ? a / b - 1 : NaN, vs = x => isFinite(x) ? `<span class="${x >= 0 ? 'ok' : 'bad'}">${x >= 0 ? '+' : ''}${Math.round(x * 100)}%</span>` : '–';
+  const x1 = dif(C.act[0], C.ant[0]), x2 = dif(C.act[0], C.anio[0]), al = HIS.fin ? '' : ` al ${dc}`;
+  let h = D.US && D.L.length === 1 ? '' : `<div class="pills"><button data-m="" class="${sel ? '' : 'on'}">Todas</button>` + D.L.map(t => `<button data-m="${esc(t.cod)}" class="${sel === t.cod ? 'on' : ''}">${esc(t.tienda.split(' - ')[0])}</button>`).join('') + '</div>';
+  h += `<div class="kp"><div class="k"><div class="l">${nm(act)}${al}</div><div class="v">${fm(C.act[0])}</div><div class="s">${C.act[1]} und</div></div>
+  <div class="k"><div class="l">vs mes anterior</div><div class="v">${vs(x1)}</div><div class="s">${nm(mas(act, -1))}${al}: ${fm(C.ant[0])} · ${C.ant[1]} und</div></div>
+  <div class="k"><div class="l">vs año anterior</div><div class="v">${vs(x2)}</div><div class="s">${nm(mas(act, -12))}${al}: ${fm(C.anio[0])} · ${C.anio[1]} und</div></div></div>`;
+  // Mes que viene: cuota pedida contra este mes (proyectado si no cerró) y contra el mismo mes del año pasado
+  const PX = L.map(t => t.prox).filter(Boolean), sig = mas(act, 1), pq = PX.length === L.length && PX[0].mes === sig ? PX.reduce((a, x) => a + x.cuota, 0) : 0, ref = PX.some(x => x.ref);
+  const w = RIT && RIT.mes === act ? RIT.dias : Array(new Date(Date.UTC(+act.slice(0, 4), +act.slice(5), 0)).getUTCDate()).fill(1), sw = a => a.reduce((x, y) => x + y, 0);
+  const cie = HIS.fin ? C.act[0] : C.act[0] / (sw(w.slice(0, dc)) / sw(w)), ya1 = PX.reduce((a, x) => a + (x.anio || 0), 0), dm1 = new Date(Date.UTC(+sig.slice(0, 4), +sig.slice(5), 0)).getUTCDate();
+  const pide = x => isFinite(x) ? (x >= 0 ? '+' : '') + Math.round(x * 100) + '%' : '–', y1 = dif(pq, cie), y2 = dif(pq, ya1);
+  if (pq) h += `<h2>Lo que viene: ${nm(sig)}${ref ? ' (propuesta, solo la ve admin)' : ''}</h2><div class="kp"><div class="k"><div class="l">Cuota ${nm(sig)}</div><div class="v">${fm(pq)}</div><div class="s">${fm(pq / dm1)} por día</div></div>
+  <div class="k"><div class="l">Se pide vs ${nm(act)}</div><div class="v">${pide(y1)}</div><div class="s">${nm(act)}${HIS.fin ? '' : ' proyectado'}: ${fm(cie)}</div></div>
+  <div class="k"><div class="l">Se pide vs ${nm(mas(sig, -12))}</div><div class="v">${pide(y2)}</div><div class="s">${nm(mas(sig, -12))}: ${fm(ya1)}</div></div></div>`;
+  const b = ms.slice(0, 12).reverse(), mx = Math.max(1, ...b.map(k => M[k][0]));
+  if (b.length > 1) h += '<h2>Venta por mes (miles de soles)</h2><div class="card"><div class="hb">' + b.map(k => `<div><b>${Math.round(M[k][0] / 1000)}</b><i style="height:calc((100% - 34px) * ${Math.max(M[k][0], 0) / mx})${parcial(k) ? ';opacity:.55' : ''}"></i>${nm(k).slice(0, 3)}</div>`).join('') + `</div>${HIS.fin ? '' : `<div class="mut">${nm(act)} en tono claro: va al día ${dc}.</div>`}</div>`;
+  h += '<div class="card scroll"><table class="mt hs"><tr><th>Mes</th><th>Venta</th><th>Und</th><th>Cuota</th><th>% cuota</th><th>vs mes ant.</th><th>vs año ant.</th></tr>' + (pq ? `<tr><td><b>${nm(sig)}</b><div class="mut">próximo</div></td><td>–</td><td>–</td><td><b>${fm(pq)}</b></td><td>–</td><td>${pide(y1)}</td><td>${pide(y2)}</td></tr>` : '') + ms.map(k => { const a = M[k], p = parcial(k), q = CU[k] ? a[0] / CU[k] : NaN, ig = L.length === 1 && (L[0].ing || '').slice(0, 7) === k ? 'ingresó el ' + +L[0].ing.slice(8) : L.length > 1 ? a[4] + (a[4] === 1 ? ' tienda' : ' tiendas') : '', nt = [p ? 'al ' + dc : '', ig].filter(Boolean).join(' · ');
+    return `<tr><td><b>${nm(k)}</b>${nt ? `<div class="mut">${nt}</div>` : ''}</td><td>${fm(a[0])}</td><td>${a[1]}</td><td>${CU[k] ? fm(CU[k]) : '–'}</td><td class="${!isFinite(q) || p ? '' : q >= 1 ? 'ok' : 'bad'}">${pc(q)}</td><td>${vs(p ? x1 : dif(a[0], a[2]))}</td><td>${vs(p ? x2 : dif(a[0], a[3]))}</td></tr>`; }).join('') + '</table></div>';
+  return h + `<p class="foot">Desbloqueados de la tienda (Retail + Kiosko), sin IGV, con días cerrados al ${HIS.corte.slice(8)}/${HIS.corte.slice(5, 7)}. ${HIS.fin ? '' : `${nm(act)} se compara con los mismos días (1 al ${dc}) del mes anterior y del año anterior. `}${pq ? `En ${nm(sig)} los porcentajes comparan la cuota pedida, no una venta. ` : ''}${L.length > 1 ? 'Cada tienda cuenta desde el mes en que ingresó su especialista, y el crecimiento compara esas mismas tiendas.' : 'Empieza en el mes en que ingresó el especialista; ese mes va completo.'}</p>`;
+}
+// Quiebres (solo admin). Fila: [cod, marca, sku, artículo, acción, surtido, stock, en camino, vta 30d, CD, OC, pide, sale del CD, sin stock desde, S/ 30d, reserva web]
+const ACC = {D: 'Despachar', W: 'Liberar de web', C: 'Comprar', S: 'Activar surtido', E: 'En camino'}, tda = c => ((D.L.find(t => t.cod === c) || {tienda: c}).tienda).split(' - ')[0];
+const filasQ = () => QB.f.filter(r => (!sel || r[0] === sel) && (qa === 'todo' ? r[4] !== 'E' : r[4] === qa));
+const diasQ = r => r[13] ? Math.round((Date.parse(QB.fecha) - Date.parse(r[13].slice(0, 10))) / 864e5) + 1 : 0, masQ = r => diasQ(r) ? diasQ(r) + (r[13].endsWith('+') ? '+' : '') : '';
+function quiebres() {
+  const B = QB.f.filter(r => !sel || r[0] === sel), n = k => B.filter(r => r[4] === k).length, sum = (a, f) => a.reduce((x, r) => x + f(r), 0), F = filasQ(), fe = QB.fecha.slice(8) + '/' + QB.fecha.slice(5, 7);
+  const cero = B.filter(r => r[6] <= 0 && r[4] !== 'E'), sd = B.filter(r => r[4] === 'D');
+  let h = `<div class="pills"><button data-m="" class="${sel ? '' : 'on'}">Todas</button>` + D.L.map(t => `<button data-m="${esc(t.cod)}" class="${sel === t.cod ? 'on' : ''}">${esc(t.tienda.split(' - ')[0])}</button>`).join('') + '</div>';
+  h += `<div class="kp"><div class="k"><div class="l">Modelos sin stock</div><div class="v bad">${cero.length}</div><div class="s">${B.length - cero.length - n('E')} más por quebrar (menos de 10 días)</div></div>
+  <div class="k"><div class="l">Listo para despachar</div><div class="v">${sum(sd, r => r[12])} und</div><div class="s">${sd.length} pedidos con stock libre en el CD</div></div>
+  <div class="k"><div class="l">Venta en riesgo</div><div class="v">${fm(sum(cero, r => r[14]) / 30)}</div><div class="s">por día, según lo que vendían en 30 días</div></div></div>`;
+  h += '<div class="pills">' + [['todo', 'Todos', B.length - n('E')], ...Object.entries(ACC).map(([k, t]) => [k, t, n(k)])].map(([k, t, c]) => `<button data-q="${k}" class="${qa === k ? 'on' : ''}">${t} (${c})</button>`).join('') + '</div>';
+  h += '<div class="pills"><button id="qcop">Copiar mensaje</button><button id="qcsv">Descargar para Excel</button></div><textarea id="qtxt" hidden style="width:100%;height:160px"></textarea>';
+  const G = {}; F.forEach(r => (G[r[0]] = G[r[0]] || []).push(r));
+  h += '<div class="card scroll fijo"><table class="mt"><tr><th>Tienda y modelo</th><th>Acción</th><th>Días sin stock</th><th>Stock</th><th>En camino</th><th>Vta 30d</th><th>Pedir</th><th>Hay en CD</th><th>Reserva web</th><th>OC</th></tr>' + (F.length ? D.L.filter(t => G[t.cod]).map(t => { const g = G[t.cod].sort((a, b) => b[14] - a[14]);
+    return `<tr class="tot"><td>${esc(tda(t.cod))} <span class="mut">(${g.length})</span></td><td></td><td></td><td>${sum(g, r => r[6])}</td><td>${sum(g, r => r[7]) || ''}</td><td>${sum(g, r => r[8])}</td><td>${sum(g, r => r[11]) || ''}</td><td></td><td></td><td></td></tr>` +
+      g.map(r => `<tr><td class="nm">${esc(r[3])}<div class="mut">${esc(r[2])}</div></td><td>${ACC[r[4]]}</td><td class="${diasQ(r) > 7 ? 'bad' : ''}">${masQ(r)}</td><td class="${r[6] <= 0 ? 'bad' : ''}">${r[6]}</td><td>${r[7] || ''}</td><td>${r[8]}</td><td><b>${r[11] || ''}</b></td><td class="${r[9] < r[11] ? 'bad' : ''}">${r[9]}</td><td>${r[15] || ''}</td><td>${r[10] || ''}</td></tr>`).join(''); }).join('') : '<tr><td colspan="10" class="mut">Nada en esta vista.</td></tr>') + '</table></div>';
+  return h + `<p class="foot">Stock de Qlik al ${fe}, sin exhibición. <b>Despachar:</b> está en el surtido de la tienda y hay stock libre en su almacén (Armando). <b>Liberar de web:</b> hay en el almacén, pero no más de lo reservado para la web. <b>Comprar:</b> está en surtido, pero el almacén está en cero. <b>Activar surtido:</b> vende y hay en el almacén, pero está fuera de surtido, por eso no se repone solo (Lucho). Pedir = para cubrir 30 días al ritmo de los últimos 30. «En camino» = tránsito + comprometido. Los días sin stock se miden desde el 10/12 (Arequipa III desde el 13/12 y Chiclayo I desde el 22/12); con «+» ya estaba en cero ese día.</p>`;
+}
+function mensajeQ() {
+  const F = filasQ(), o = [`Quiebres de telefonía · tiendas con especialista · stock al ${QB.fecha.slice(8)}/${QB.fecha.slice(5, 7)}`];
+  const T = {D: 'POR DESPACHAR (en surtido y con stock libre en CD)', W: 'LIBERAR DE LA RESERVA WEB (en surtido, el stock del CD está reservado para la web)', C: 'POR COMPRAR (en surtido, CD en cero)', S: 'ACTIVAR SURTIDO (vende y hay en CD, pero está fuera de surtido)', E: 'EN CAMINO'};
+  Object.keys(T).forEach(k => { const g = F.filter(r => r[4] === k); if (!g.length) return; o.push('', T[k]);
+    D.L.forEach(t => { const x = g.filter(r => r[0] === t.cod).sort((a, b) => b[14] - a[14]); if (!x.length) return; o.push(`${tda(t.cod)} (${t.cod})`);
+      x.forEach(r => { const d = diasQ(r), u = k === 'D' || k === 'S' ? r[12] || r[11] : k === 'E' ? r[7] : r[11]; o.push(`• ${r[2]} – ${r[3]}: ${u} und${d ? ` · ${r[13].endsWith('+') ? 'más de ' + (d - 1) : d} ${d === 1 ? 'día' : 'días'} sin stock` : ` · quedan ${r[6]}`}`); }); }); });
+  return o.join('\n');
+}
+const csvQ = () => [['Cod tienda', 'Tienda', 'Accion', 'SKU', 'Articulo', 'Marca', 'Surtido', 'Dias sin stock', 'Stock', 'En camino', 'Vta 30d', 'Und a pedir', 'Und que cubre el CD', 'Stock CD', 'Reserva web', 'OC'], ...filasQ().map(r => [r[0], tda(r[0]), ACC[r[4]], r[2], r[3], r[1], r[5] ? 'SI' : 'NO', masQ(r), r[6], r[7], r[8], r[11], r[12], r[9], r[15], r[10]])].map(l => l.map(x => '"' + String(x).replace(/"/g, '""') + '"').join(';')).join('\r\n');
+// Obsoletos: lista de Piero cruzada con el stock al momento. Días = «Días sin movimiento» de Qlik.
+function datosObs(cod) {
+  const St = {}, ven = {}; let tot = 0;
+  ((D.S || {}).f || []).forEach(r => { if (r[0] === cod && !r[5]) { St[r[3]] = r; tot += +r[6] || 0; } });
+  (D.M || []).forEach(r => { if (r[1] === cod) ven[r[2]] = (ven[r[2]] || 0) + r[5]; });
+  const T = ((OBS || {}).f || []).filter(r => r[0] === cod).map(r => { const s = St[r[1]] || [], hy = s[11] || 0;
+    return {sku: r[1], n: r[2], m: r[3], mot: r[4], ult: r[5], otras: r[6], st: +s[6] || 0, hy, dias: hy > 0 ? 0 : parseInt(s[10], 10), ven: ven[r[1]] || 0}; });
+  const L = T.filter(r => r.st > 0).sort((a, b) => (b.dias || 0) - (a.dias || 0)), und = L.reduce((a, r) => a + r.st, 0);
+  return {T, L, und, tot, viejos: L.filter(r => r.dias >= 90).reduce((a, r) => a + r.st, 0), ven: Math.max(T.reduce((a, r) => a + r.ven, 0), 0)};
+}
+function obsoletos() {
+  if (!OBS || !D.S) return '<div class="warn">Aún no hay lista de obsoletos.</div>';
+  const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'setiembre', 'octubre', 'noviembre', 'diciembre'][D.f.getUTCMonth()], eq = n => n + (n === 1 ? ' equipo' : ' equipos');
+  let h = D.US ? '' : `<div class="pills"><button data-m="" class="${sel ? '' : 'on'}">Todas</button>` + D.L.map(t => `<button data-m="${esc(t.cod)}" class="${sel === t.cod ? 'on' : ''}">${esc(t.tienda.split(' - ')[0])}</button>`).join('') + '</div>';
+  const pie = `<p class="foot">Lista de obsoletos definida por Piero, con el stock al cierre del ${(D.S || {}).cierre || ''} menos lo vendido después. «Días sin moverse»: días desde el último movimiento de ese SKU en la tienda, según Qlik. No incluye exhibición.</p>`;
+  if (!sel) {
+    const X = D.L.map(t => [t, datosObs(t.cod)]).sort((a, b) => b[1].und - a[1].und), s = k => X.reduce((a, x) => a + x[1][k], 0);
+    h += `<div class="kp"><div class="k"><div class="l">Obsoletos en stock</div><div class="v">${s('und')} und</div><div class="s">${pc(s('und') / s('tot'))} del stock</div></div><div class="k"><div class="l">90 días o más parados</div><div class="v bad">${s('viejos')} und</div><div class="s">${pc(s('viejos') / s('und'))} de los obsoletos</div></div><div class="k"><div class="l">Vendidos en ${MES}</div><div class="v">${s('ven')} und</div></div></div>`;
+    h += '<div class="card scroll"><table class="mt"><tr><th>Tienda</th><th>Stock</th><th>% del stock</th><th>90 días o más</th><th>Más antiguo</th><th>Vendidos mes</th></tr>' + X.map(([t, o]) => `<tr class="mk" data-m="${esc(t.cod)}"><td><b>${esc(t.tienda.split(' - ')[0])}</b><div class="mut">${esc(t.esp)}</div></td><td><b>${o.und}</b></td><td>${o.und ? pc(o.und / o.tot) : '–'}</td><td class="${o.viejos ? 'bad' : ''}">${o.viejos || ''}</td><td>${o.L[0] && isFinite(o.L[0].dias) ? o.L[0].dias + ' d' : '–'}</td><td>${o.ven || ''}</td></tr>`).join('') + '</table></div>';
+    return h + pie;
+  }
+  const o = datosObs(sel), a = o.L[0];
+  if (!o.L.length) return h + `<div class="card"><b>${o.T.length ? '¡Ya no quedan obsoletos en stock!' : 'Esta tienda no tiene obsoletos en la lista.'}</b>${o.ven ? `<div class="mut">Vendidos en ${MES}: ${eq(o.ven)}.</div>` : ''}</div>` + pie;
+  h += `<div class="kp"><div class="k"><div class="l">Obsoletos en stock</div><div class="v">${o.und} und</div><div class="s">${o.L.length} modelos · ${pc(o.und / o.tot)} de tu stock</div></div><div class="k"><div class="l">90 días o más parados</div><div class="v ${o.viejos ? 'bad' : ''}">${o.viejos} und</div><div class="s">de ${o.und}</div></div><div class="k"><div class="l">Vendidos en ${MES}</div><div class="v">${o.ven} und</div></div></div>`;
+  const ot = o.L.filter(r => r.otras), I = [];
+  if (isFinite(a.dias) && a.dias > 0) I.push(`El más parado es <b>${esc(a.n)}</b>: ${a.dias} días sin moverse.`);
+  if (ot.length) I.push(`<b>${eq(ot.reduce((x, r) => x + r.st, 0))}</b> ${ot.length === 1 ? 'es de un modelo que' : 'son de modelos que'} sí se ${ot.length === 1 ? 'vende' : 'venden'} en otras tiendas: empieza por ahí.`);
+  if (o.und > 1) I.push(`Para terminarlos en un mes, vende ${Math.ceil(o.und / 4.3)} por semana.`);
+  h += `<h2>Lo importante</h2><div class="card">${I.map(x => `<div style="padding:4px 0;font-size:14px">• ${x}</div>`).join('')}</div><h2>Tus equipos, del más parado al más reciente</h2>`;
+  const fe = s => s.slice(8) + '/' + s.slice(5, 7) + '/' + s.slice(2, 4);
+  h += o.L.map(r => {
+    const pz = [r.hy > 0 ? `Hoy vendiste ${r.hy}.` : r.ven > 0 ? `En ${MES} vendiste ${r.ven}. ¡Sigue así!` : r.ult ? `Tu última venta fue el ${fe(r.ult)}.` : `Sin ventas en tu tienda desde ${OBS.desde ? fe(OBS.desde) : 'que hay registro'}.`];
+    pz.push(r.otras ? 'En otras tiendas sí se vende: ofrécelo primero.' : 'Tampoco se mueve en otras tiendas: va a necesitar un empujón de precio o combo.');
+    return `<div class="card" style="display:flex;gap:12px;align-items:flex-start"><div style="flex:1;min-width:0"><b style="font-size:14px;overflow-wrap:anywhere">${esc(r.n)}</b><div class="mut">SKU ${esc(r.sku)} · ${esc(r.m)} · ${esc(r.mot)}</div><div style="font-size:13px;margin-top:5px">${pz.join(' ')}</div></div><div style="text-align:right;white-space:nowrap"><div class="${r.dias >= 90 ? 'bad' : ''}" style="font-size:20px;font-weight:800">${isFinite(r.dias) ? r.dias : '–'}</div><div class="mut">días sin moverse</div><div style="font-size:13px;margin-top:4px"><b>${r.st}</b> en stock</div></div></div>`; }).join('');
+  return h + pie;
+}
+function stock() {
+  const S = D.S; if (!S || !(S.f || []).length) return '<div class="warn">Aún no hay stock del reporte diario.</div>';
+  if (!sel || !D.L.some(x => x.cod === sel)) sel = D.L[0] ? D.L[0].cod : '';
+  const x = D.L.find(t => t.cod === sel) || {tienda: sel};
+  const R = S.f.filter(r => r[0] === sel), ex = R.filter(r => r[5]).reduce((a, r) => a + (+r[6] || 0), 0);
+  const cob = r => { const v30 = +r[9] || 0, st = +r[6] || 0; return v30 > 0 ? st / (v30 / 30) : (st > 0 ? Infinity : 0); };
+  const V = R.filter(r => !r[5] && ((+r[6] || 0) > 0 || (+r[7] || 0) > 0 || r[11] > 0)).map(r => ({m: r[1] || '', g: r[2] || '', sku: r[3], n: r[4] || r[3], st: +r[6] || 0, tr: +r[7] || 0, vm: +r[8] || 0, v30: +r[9] || 0, ds: parseInt(r[10], 10), c: cob(r), hy: r[11] || 0}));
+  const st = V.reduce((a, r) => a + r.st, 0), tr = V.reduce((a, r) => a + r.tr, 0), v30 = V.reduce((a, r) => a + r.v30, 0);
+  const sobre = V.filter(r => r.c > 60), quiebre = V.filter(r => r.v30 > 0 && r.c < 7), hy = V.reduce((a, r) => a + r.hy, 0);
+  const L = sf === 'sobre' ? sobre : sf === 'quiebre' ? quiebre : V;
+  const G = {}; L.forEach(r => (G[r.m || 'OTRAS'] = G[r.m || 'OTRAS'] || []).push(r));
+  const marcas = Object.keys(G).sort((a, b) => G[b].reduce((s, r) => s + r.st, 0) - G[a].reduce((s, r) => s + r.st, 0) || a.localeCompare(b));
+  marcas.forEach(m => G[m].sort((a, b) => a.n.localeCompare(b.n, 'es', {numeric: true})));
+  const dias = c => c === Infinity ? 'sin venta' : Math.round(c) + ' d', cls = r => r.c > 60 ? 'bad' : r.v30 > 0 && r.c < 7 ? 'bad' : '';
+  let h = D.US ? '' : '<div class="pills">' + D.L.map(t => `<button data-m="${esc(t.cod)}" class="${sel === t.cod ? 'on' : ''}">${esc(t.tienda.split(' - ')[0])}</button>`).join('') + '</div>';
+  h += `<div class="kp"><div class="k"><div class="l">${esc(x.tienda)} · stock</div><div class="v">${st} und</div><div class="s">${hy ? (hy > 0 ? 'descontados ' + hy + ' vendidos · ' : 'con ' + -hy + ' devueltos · ') : ''}${tr ? tr + ' en tránsito · ' : ''}${ex} en exhibición</div></div>
+  <div class="k"><div class="l">Cobertura total</div><div class="v">${v30 ? Math.round(st / (v30 / 30)) + ' días' : '–'}</div><div class="s">venta 30 días: ${v30} und</div></div>
+  <div class="k"><div class="l">A revisar</div><div class="v">${sobre.length + quiebre.length} SKU</div><div class="s">${sobre.length} sobre-stock · ${quiebre.length} por quebrar</div></div></div>`;
+  h += `<div class="pills"><button data-f="todo" class="${sf === 'todo' ? 'on' : ''}">Todos (${V.length})</button><button data-f="sobre" class="${sf === 'sobre' ? 'on' : ''}">Sobre-stock (${sobre.length})</button><button data-f="quiebre" class="${sf === 'quiebre' ? 'on' : ''}">Por quebrar (${quiebre.length})</button></div>`;
+  h += '<div class="card scroll"><table class="mt"><tr><th>Modelo</th><th>Stock</th><th>Tráns.</th><th>Vta mes</th><th>Vta 30d</th><th>Cobertura</th><th>Sin mov.</th></tr>' +
+    (L.length ? marcas.map(m => { const g = G[m], t = k => g.reduce((a, r) => a + r[k], 0), c = t('v30') ? t('st') / (t('v30') / 30) : (t('st') ? Infinity : 0);
+      return `<tr class="tot"><td>${esc(m)} <span class="mut">(${g.length})</span></td><td>${t('st')}</td><td>${t('tr') || ''}</td><td>${t('vm') || ''}</td><td>${t('v30') || ''}</td><td>${dias(c)}</td><td></td></tr>` +
+        g.map(r => `<tr><td class="nm">${esc(r.n)}${r.g ? `<div class="mut">${esc(r.g)}</div>` : ''}</td><td><b>${r.st}</b>${r.hy ? `<div class="mut">${r.hy > 0 ? '−' + r.hy : '+' + -r.hy}${D.hoy ? ' hoy' : ''}</div>` : ''}</td><td>${r.tr || ''}</td><td>${r.vm || ''}</td><td>${r.v30 || ''}</td><td class="${cls(r)}">${dias(r.c)}</td><td>${isFinite(r.ds) ? r.ds + ' d' : ''}</td></tr>`).join(''); }).join('')
+      : '<tr><td colspan="7" class="mut">Nada en esta vista.</td></tr>') + '</table></div>';
+  return h + `<p class="foot">${S.cierre ? `Stock al cierre del ${S.cierre}${hy || D.V.fecha * 1 && !D.V.diaRep ? `, menos lo vendido después (hasta las ${esc(D.V.ventasHasta)})` : ''}. Los equipos que llegan o se trasladan en el día se ven al día siguiente` : esc(S.titulo || 'Stock del reporte diario')}. Cobertura = stock ÷ venta diaria de los últimos 30 días. En rojo: más de 60 días o sin venta (sobre-stock), o menos de 7 días con venta (por quebrar). No incluye exhibición (SKU -EX).</p>`;
+}
+const b64 = t => Uint8Array.from(atob(t.trim()), c => c.charCodeAt(0));
+async function derivar(pw) {
+  const r = await fetch(BASE + 'sal.json?t=' + Date.now(), {cache: 'no-store'}); if (!r.ok) throw new Error(r.status); const s = await r.json();
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name: 'PBKDF2', salt: b64(s.sal), iterations: s.iter, hash: 'SHA-256'}, base, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+}
+async function leer(p) {
+  const url = CIFRADO ? BASE + p.replace(/\.json$/, '.enc') : p;
+  const r = await fetch(url + '?t=' + Date.now(), {cache: 'no-store'}); if (!r.ok) throw new Error(r.status);
+  if (!CIFRADO) return r.json();
+  const b = b64(await r.text());
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: b.slice(0, 12)}, KEY, b.slice(12))));
+}
+function pedirClave(msg) {
+  $('st').textContent = 'Acceso privado';
+  $('main').innerHTML = `<form class="lgn" id="lgn"><b>Ingresa con tu usuario</b><div class="mut">Se recordará en este dispositivo.</div><label for="us">Usuario</label><input id="us" autocomplete="username" autocapitalize="none" spellcheck="false" required><label for="pw">Contraseña</label><input id="pw" type="password" autocomplete="current-password" required>${msg ? `<div class="warn">${msg}</div>` : ''}<button>Entrar</button></form>`;
+  $('us').focus();
+}
+async function carpeta(u) {
+  u = u.trim().toLowerCase(); if (u === 'admin') return 'd/';
+  const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('tel-u:' + u)));
+  return 'u/' + [...h].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 20) + '/';
+}
+// Solo se pide la clave de nuevo si de verdad no abre los datos; si falla la conexión, se reintenta con la guardada.
+async function entrar(us, pw, guardar, n = 1) {
+  try { BASE = await carpeta(us); KEY = await derivar(pw); await leer('data.json'); }
+  catch (e) {
+    KEY = null;
+    if (e.name === 'OperationError' || (guardar && e.message === '404')) { try { localStorage.removeItem('tel_pw'); } catch (x) {} pedirClave(guardar ? 'Usuario o contraseña incorrectos.' : 'Tu contraseña cambió. Vuelve a entrar.'); }
+    else if (guardar) { pedirClave('No hay conexión con la web. Prueba otra vez en un momento.'); $('us').value = us; }
+    else if (n < 4) { $('st').textContent = 'Conectando…'; setTimeout(() => entrar(us, pw, false, n + 1), 2000 * n); }
+    else { $('st').textContent = 'Sin conexión'; $('out').hidden = false; $('main').innerHTML = '<div class="warn">No se pudo conectar. Tu sesión sigue guardada.</div><div class="pills"><button id="rec">Reintentar</button></div>'; }
+    return;
+  }
+  if (guardar) try { localStorage.setItem('tel_us', us); localStorage.setItem('tel_pw', pw); } catch (x) {}
+  leerDias(); cargar();
+}
+async function leerDias() {
+  let L = []; try { L = await leer('dias/index.json'); } catch (e) { return; }
+  $('dia').innerHTML = '<option value="">Hoy (en vivo)</option>' + L.map(f => `<option value="${esc(f)}">${esc(f.slice(8) + '/' + f.slice(5, 7))}</option>`).join('');
+  $('dia').value = dia; if ($('dia').value !== dia) { dia = ''; $('dia').value = ''; cargar(); }
+}
+async function cargar() {
+  if (CIFRADO && !KEY) return;
+  const n = ++nc, q = dia;
+  try {
+    if (q && !HIS) preparar(await leer('data.json'));      // histórico, marcas y quiebres solo vienen en data.json
+    const d = await leer(q ? 'dias/' + q + '.json' : 'data.json'); if (n !== nc) return;
+    const p = D ? pos() : pos0; D = preparar(d); diaD = q; ult = Date.now(); pintar(); poner(p); recordar();
+  } catch (e) {
+    if (n !== nc) return;
+    if (CIFRADO && e.name === 'OperationError') { KEY = null; D = null; try { localStorage.removeItem('tel_pw'); } catch (x) {} $('tabs').innerHTML = ''; pedirClave('Tu contraseña cambió. Vuelve a entrar.'); }
+    else if (D) { dia = diaD; $('dia').value = dia; $('st').textContent = 'Sin conexión: se ven los últimos datos. Prueba ↻ en un momento.'; }   // no se borra lo que ya se veía
+    else $('main').innerHTML = '<div class="warn">No se pudieron leer los datos. Prueba ↻ en un momento.</div>';
+  }
+}
+$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; tab = b.dataset.t; try { localStorage.setItem('tel_tab', tab); } catch (x) {} pintar(); });
+$('main').addEventListener('submit', e => { if (e.target.id === 'lgn') { e.preventDefault(); entrar($('us').value, $('pw').value, true); } });
+$('main').addEventListener('click', e => {
+  if (e.target.closest('#rec')) { location.reload(); return; }
+  const m = e.target.closest('[data-m]'); if (m) { sel = m.dataset.m; pintar(); return; }
+  const kk = e.target.closest('[data-k]'); if (kk) { const y = document.querySelector('.fijo'), p = [y.scrollLeft, y.scrollTop]; cerr[kk.dataset.k] = !cerr[kk.dataset.k]; pintar(); const z = document.querySelector('.fijo'); z.scrollLeft = p[0]; z.scrollTop = p[1]; return; }
+  const qq = e.target.closest('[data-q]'); if (qq) { qa = qq.dataset.q; pintar(); return; }
+  if (e.target.closest('#qcop')) { const t = mensajeQ(), b = $('qcop'); navigator.clipboard.writeText(t).then(() => b.textContent = 'Copiado ✓', () => { $('qtxt').hidden = false; $('qtxt').value = t; $('qtxt').select(); }); return; }
+  if (e.target.closest('#qcsv')) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csvQ()], {type: 'text/csv'})); a.download = 'Quiebres telefonia ' + QB.fecha + '.csv'; a.click(); return; }
+  const c = e.target.closest('[data-c]'); if (c) { cel = c.dataset.c; pintar(); return; }
+  const fz = e.target.closest('[data-f]'); if (fz) { sf = fz.dataset.f; pintar(); return; }
+  const s = e.target.closest('[data-s]'); if (s && !(D && D.US)) { sel = s.dataset.s; tab = 'hora'; pintar(); window.scrollTo(0, 0); } });
+$('out').addEventListener('click', () => { try { localStorage.removeItem('tel_pw'); localStorage.removeItem('tel_us'); } catch (x) {} try { sessionStorage.removeItem('tel_vista'); } catch (x) {} nc++; KEY = null; D = null; HIS = null; MAR = null; QB = null; OBS = null; sel = ''; dia = diaD = ''; qa = sf = 'todo'; cerr = {}; pos0 = null; $('dia').value = ''; $('tabs').innerHTML = ''; pedirClave(''); });
+$('ref').addEventListener('click', () => { leerDias(); cargar(); });
+$('dia').addEventListener('change', e => { dia = e.target.value; cargar(); });
+if (CIFRADO) { let pw = null, us = null; try { pw = localStorage.getItem('tel_pw'); us = localStorage.getItem('tel_us') || (pw ? 'admin' : null); } catch (e) {} pw && us ? entrar(us, pw, false) : pedirClave(''); } else { leerDias(); cargar(); }
+setInterval(() => { if (!dia && (!CIFRADO || KEY)) cargar(); }, 5 * 60e3);
+window.addEventListener('pagehide', recordar);
+document.addEventListener('visibilitychange', () => { if (document.hidden) recordar(); else if (ult && Date.now() - ult > 2 * 60e3 && !dia && (!CIFRADO || KEY)) cargar(); });
+}
+</script></body></html>
